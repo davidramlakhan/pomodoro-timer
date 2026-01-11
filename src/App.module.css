@@ -1,0 +1,124 @@
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  transition: opacity var(--transition-base);
+}
+
+.headerLeft {
+  width: 40px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.iconButton:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-ring-bg);
+}
+
+.iconButton:active {
+  transform: scale(0.95);
+}
+
+.iconButton.active {
+  color: var(--color-accent);
+  background-color: rgba(224, 122, 95, 0.1);
+}
+
+.signInButton {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.signInButton:hover {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.authPrompt {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.authPrompt:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Focus mode styles */
+.focusMode .header {
+  opacity: 0.3;
+  transition: opacity var(--transition-base);
+}
+
+.focusMode .header:hover {
+  opacity: 1;
+}
+
+.focusMode .content {
+  gap: var(--space-8);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .header {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .content {
+    gap: var(--space-4);
+  }
+}
+
+@media (min-height: 700px) {
+  .main {
+    padding-bottom: var(--space-16);
+  }
+}

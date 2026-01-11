@@ -1,0 +1,14 @@
+.ring {
+  display: block;
+}
+
+.background {
+  fill: none;
+  stroke: var(--color-ring-bg);
+}
+
+.progress {
+  fill: none;
+  stroke: var(--color-accent);
+  transition: stroke-dashoffset 0.5s ease-out;
+}

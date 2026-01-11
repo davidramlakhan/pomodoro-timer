@@ -1,0 +1,27 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.toggle:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-ring-bg);
+}
+
+.toggle:active {
+  transform: scale(0.95);
+}
+
+.toggle svg {
+  transition: transform var(--transition-base);
+}
+
+.toggle:hover svg {
+  transform: rotate(15deg);
+}
