@@ -8,31 +8,32 @@ export function DurationSettings() {
     updateSettings({ [key]: parseInt(value) })
   }
 
+  const handleBreakChange = (value) => {
+    const breakDuration = parseInt(value)
+    updateSettings({
+      shortBreakDuration: breakDuration,
+      longBreakDuration: breakDuration
+    })
+  }
+
   return (
     <div className={styles.container}>
       <DurationSlider
         label="Focus"
         value={settings.workDuration}
-        min={5}
+        min={1}
         max={60}
-        step={5}
+        step={1}
         onChange={(value) => handleChange('workDuration', value)}
         disabled={isRunning}
       />
       <DurationSlider
-        label="Short Break"
+        label="Break"
         value={settings.shortBreakDuration}
         min={1}
-        max={15}
-        onChange={(value) => handleChange('shortBreakDuration', value)}
-        disabled={isRunning}
-      />
-      <DurationSlider
-        label="Long Break"
-        value={settings.longBreakDuration}
-        min={5}
         max={30}
-        onChange={(value) => handleChange('longBreakDuration', value)}
+        step={1}
+        onChange={handleBreakChange}
         disabled={isRunning}
       />
     </div>

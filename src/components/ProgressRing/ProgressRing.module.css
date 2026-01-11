@@ -12,3 +12,33 @@
   stroke: var(--color-accent);
   transition: stroke-dashoffset 0.5s ease-out;
 }
+
+.pulse {
+  animation: ringPulse 1s ease-in-out infinite;
+}
+
+.progressPulse {
+  animation: strokePulse 1s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.9;
+  }
+}
+
+@keyframes strokePulse {
+  0%, 100% {
+    stroke: var(--color-accent);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    stroke: var(--color-accent);
+    filter: drop-shadow(0 0 8px var(--color-accent));
+  }
+}
