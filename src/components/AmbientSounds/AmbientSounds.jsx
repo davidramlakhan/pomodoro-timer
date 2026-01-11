@@ -10,13 +10,6 @@ const SOUND_OPTIONS = [
     url: 'https://streams.ilovemusic.de/iloveradio17.mp3'
   },
   {
-    id: 'lofi-hiphop',
-    name: 'Lofi Hip Hop',
-    description: 'Study vibes',
-    type: 'stream',
-    url: 'https://streams.ilovemusic.de/iloveradio21.mp3'
-  },
-  {
     id: 'chillout',
     name: 'Chillout',
     description: 'Ambient & downtempo',

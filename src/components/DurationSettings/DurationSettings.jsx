@@ -4,59 +4,59 @@ import styles from './DurationSettings.module.css'
 export function DurationSettings() {
   const { settings, updateSettings, isRunning } = useTimer()
 
-  const handleChange = (key, delta) => {
-    const current = settings[key]
-    const newValue = Math.max(1, Math.min(60, current + delta))
-    updateSettings({ [key]: newValue })
+  const handleChange = (key, value) => {
+    updateSettings({ [key]: parseInt(value) })
   }
 
   return (
     <div className={styles.container}>
-      <DurationControl
+      <DurationSlider
         label="Focus"
         value={settings.workDuration}
-        onChange={(delta) => handleChange('workDuration', delta)}
+        min={5}
+        max={60}
+        step={5}
+        onChange={(value) => handleChange('workDuration', value)}
         disabled={isRunning}
       />
-      <DurationControl
-        label="Short"
+      <DurationSlider
+        label="Short Break"
         value={settings.shortBreakDuration}
-        onChange={(delta) => handleChange('shortBreakDuration', delta)}
+        min={1}
+        max={15}
+        onChange={(value) => handleChange('shortBreakDuration', value)}
         disabled={isRunning}
       />
-      <DurationControl
-        label="Long"
+      <DurationSlider
+        label="Long Break"
         value={settings.longBreakDuration}
-        onChange={(delta) => handleChange('longBreakDuration', delta)}
+        min={5}
+        max={30}
+        onChange={(value) => handleChange('longBreakDuration', value)}
         disabled={isRunning}
       />
     </div>
   )
 }
 
-function DurationControl({ label, value, onChange, disabled }) {
+function DurationSlider({ label, value, min, max, step = 1, onChange, disabled }) {
   return (
-    <div className={styles.control}>
-      <span className={styles.label}>{label}</span>
-      <div className={styles.stepper}>
-        <button
-          className={styles.stepButton}
-          onClick={() => onChange(-1)}
-          disabled={disabled || value <= 1}
-          aria-label={`Decrease ${label} duration`}
-        >
-          −
-        </button>
-        <span className={styles.value}>{value}</span>
-        <button
-          className={styles.stepButton}
-          onClick={() => onChange(1)}
-          disabled={disabled || value >= 60}
-          aria-label={`Increase ${label} duration`}
-        >
-          +
-        </button>
+    <div className={`${styles.control} ${disabled ? styles.disabled : ''}`}>
+      <div className={styles.labelRow}>
+        <span className={styles.label}>{label}</span>
+        <span className={styles.value}>{value} min</span>
       </div>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        disabled={disabled}
+        className={styles.slider}
+        aria-label={`${label} duration`}
+      />
     </div>
   )
 }

@@ -177,6 +177,7 @@ function getDurationForSession(sessionType, settings) {
 export function TimerProvider({ children, user }) {
   const [state, dispatch] = useReducer(timerReducer, null, getInitialState)
   const intervalRef = useRef(null)
+  const fiveMinAlertRef = useRef(false)
   const { playCompletionSound, initAudio } = useAudio()
   const { notifySessionEnd, requestPermission, permission } = useNotifications()
 
@@ -229,6 +230,29 @@ export function TimerProvider({ children, user }) {
       dispatch({ type: 'SESSION_COMPLETE' })
     }
   }, [state.timeRemaining, state.isRunning, state.sessionType, state.settings, state.currentTask, playCompletionSound, notifySessionEnd, saveSessionToSupabase])
+
+  // Voice alert at 5 minutes remaining
+  useEffect(() => {
+    const fiveMinutesInSeconds = 5 * 60
+
+    // Reset alert flag when session changes or timer resets
+    if (state.timeRemaining > fiveMinutesInSeconds) {
+      fiveMinAlertRef.current = false
+    }
+
+    // Trigger voice alert at exactly 5 minutes
+    if (state.isRunning && state.timeRemaining === fiveMinutesInSeconds && !fiveMinAlertRef.current) {
+      fiveMinAlertRef.current = true
+
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance('lock in now')
+        utterance.rate = 0.9
+        utterance.pitch = 1
+        utterance.volume = 0.8
+        window.speechSynthesis.speak(utterance)
+      }
+    }
+  }, [state.timeRemaining, state.isRunning, state.sessionType])
 
   // Update document title
   useEffect(() => {
